@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RK Himura Live Dashboard V1.0</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#070b12;
+  --panel:#0d131d;
+  --panel2:#111925;
+  --border:#1c2938;
+  --text:#e8eef7;
+  --muted:#8492a6;
+  --green:#16d98b;
+  --red:#ff4d67;
+  --yellow:#ffc857;
+  --blue:#42a5ff;
+  --cyan:#20d8ff;
+}
+
+body{
+  background:
+    radial-gradient(circle at 20% 0%,#102237 0,transparent 30%),
+    radial-gradient(circle at 90% 10%,#16152c 0,transparent 25%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+}
+
+.container{
+  width:min(1500px,96%);
+  margin:auto;
+  padding:18px 0 40px;
+}
+
+/* HEADER */
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon{
+  width:48px;
+  height:48px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  font-weight:900;
+  background:linear-gradient(135deg,#1ee89b,#0878ff);
+  color:#fff;
+  box-shadow:0 0 30px #118b8b55;
+}
+
+.logo h1{
+  font-size:20px;
+  letter-spacing:.5px;
+}
+
+.logo p{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:3px;
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#0d1822;
+  border:1px solid var(--border);
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:12px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+
+/* TOP CARDS */
+
+.top-cards{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.card{
+  background:linear-gradient(145deg,#0f1722,#0a1019);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 12px 35px #0005;
+}
+
+.card-label{
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+}
+
+.card-value{
+  font-size:23px;
+  font-weight:800;
+  margin-top:8px;
+}
+
+.green{color:var(--green)}
+.red{color:var(--red)}
+.yellow{color:var(--yellow)}
+.blue{color:var(--blue)}
+
+.card-small{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+/* CONTROLS */
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:15px;
+}
+
+input,
+select,
+button{
+  background:#0d151f;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:10px 12px;
+  outline:none;
+}
+
+input{
+  min-width:210px;
+}
+
+button{
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  border-color:#3473a8;
+  transform:translateY(-1px);
+}
+
+button.active{
+  background:#14334b;
+  border-color:var(--blue);
+  color:#fff;
+}
+
+/* GRID */
+
+.main-grid{
+  display:grid;
+  grid-template-columns:1.4fr .8fr;
+  gap:15px;
+}
+
+.panel{
+  background:linear-gradient(145deg,#0c131d,#080e16);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 12px 35px #0005;
+}
+
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 16px;
+  border-bottom:1px solid var(--border);
+}
+
+.panel-title{
+  font-weight:800;
+  font-size:14px;
+}
+
+.panel-sub{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* TABLE */
+
+.table-wrap{
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th{
+  color:#6f7e92;
+  font-size:10px;
+  text-transform:uppercase;
+  text-align:left;
+  padding:11px 14px;
+  border-bottom:1px solid var(--border);
+}
+
+td{
+  padding:12px 14px;
+  font-size:12px;
+  border-bottom:1px solid #14202d;
+}
+
+tr:hover{
+  background:#101b28;
+}
+
+.pair{
+  font-weight:800;
+}
+
+.asset{
+  color:var(--muted);
+  font-size:9px;
+  margin-left:5px;
+}
+
+.price{
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+.change{
+  font-weight:700;
+}
+
+.badge{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:9px;
+  font-weight:800;
+}
+
+.buy{
+  background:#0b392b;
+  color:var(--green);
+}
+
+.sell{
+  background:#401722;
+  color:var(--red);
+}
+
+.neutral{
+  background:#322c12;
+  color:var(--yellow);
+}
+
+/* STRENGTH */
+
+.strength-list{
+  padding:10px 15px 16px;
+}
+
+.strength-row{
+  display:grid;
+  grid-template-columns:42px 1fr 42px;
+  gap:9px;
+  align-items:center;
+  margin:11px 0;
+}
+
+.currency{
+  font-weight:800;
+  font-size:11px;
+}
+
+.bar-bg{
+  height:9px;
+  background:#182331;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar{
+  height:100%;
+  border-radius:20px;
+  transition:.5s;
+}
+
+.strength-number{
+  text-align:right;
+  font-size:10px;
+  color:var(--muted);
+}
+
+/* SIGNALS */
+
+.signal-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:14px;
+}
+
+.signal-box{
+  background:#0c151f;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+}
+
+.signal-head{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.signal-pair{
+  font-weight:900;
+}
+
+.signal-score{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.signal-direction{
+  font-size:20px;
+  font-weight:900;
+}
+
+.signal-details{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
+
+/* BTC / GOLD */
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:14px;
+}
+
+.feature{
+  border:1px solid var(--border);
+  background:#0b131d;
+  border-radius:13px;
+  padding:15px;
+}
+
+.feature-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.feature-name{
+  font-weight:900;
+}
+
+.feature-price{
+  font-size:24px;
+  font-weight:900;
+  margin:14px 0 4px;
+}
+
+.feature-change{
+  font-size:12px;
+  font-weight:800;
+}
+
+.feature-note{
+  color:var(--muted);
+  font-size:9px;
+  margin-top:12px;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  color:#647286;
+  font-size:10px;
+  margin-top:18px;
+}
+
+/* LOADING */
+
+.loading{
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+  .top-cards{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .main-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:700px){
+  .container{
+    width:94%;
+  }
+
+  .header{
+    align-items:flex-start;
+  }
+
+  .status{
+    font-size:9px;
+  }
+
+  .top-cards{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .card-value{
+    font-size:18px;
+  }
+
+  .feature-grid,
+  .signal-grid{
+    grid-template-columns:1fr;
+  }
+
+  input{
+    width:100%;
+  }
+}
+
+@media(max-width:420px){
+  .top-cards{
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+  }
+
+  .card{
+    padding:11px;
+  }
+
+  .logo h1{
+    font-size:16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <div class="logo">
+      <div class="logo-icon">RK</div>
+      <div>
+        <h1>RK HIMURA LIVE DASHBOARD</h1>
+        <p>Forex • Gold • Bitcoin • Scalping Intelligence V1.0</p>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">CONNECTING...</span>
+    </div>
+
+  </header>
+
+
+  <!-- SUMMARY CARDS -->
+
+  <section class="top-cards">
+
+    <div class="card">
+      <div class="card-label">Market Status</div>
+      <div class="card-value green" id="marketStatus">LIVE</div>
+      <div class="card-small" id="lastUpdate">Waiting...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Strongest</div>
+      <div class="card-value green" id="strongest">USD</div>
+      <div class="card-small">Currency strength</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Weakest</div>
+      <div class="card-value red" id="weakest">JPY</div>
+      <div class="card-small">Currency strength</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Top BUY</div>
+      <div class="card-value green" id="topBuy">---</div>
+      <div class="card-small">Scalping score</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Top SELL</div>
+      <div class="card-value red" id="topSell">---</div>
+      <div class="card-small">Scalping score</div>
+    </div>
+
+  </section>
+
+
+  <!-- CONTROLS -->
+
+  <div class="controls">
+
+    <input
+      type="text"
+      id="search"
+      placeholder="🔎 Search pair...">
+
+    <button class="active filter-btn" data-filter="ALL">
+      ALL
+    </button>
+
+    <button class="filter-btn" data-filter="FOREX">
+      FOREX
+    </button>
+
+    <button class="filter-btn" data-filter="GOLD">
+      GOLD
+    </button>
+
+    <button class="filter-btn" data-filter="CRYPTO">
+      CRYPTO
+    </button>
+
+    <button onclick="refreshAll()">
+      🔄 Refresh
+    </button>
+
+  </div>
+
+
+  <!-- MAIN -->
+
+  <div class="main-grid">
+
+    <!-- MARKET TABLE -->
+
+    <section class="panel">
+
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">LIVE MARKET</div>
+          <div class="panel-sub">
+            28+ Forex pairs + XAU/USD + BTC/USD
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Pair</th>
+              <th>Price</th>
+              <th>Change</th>
+              <th>Trend</th>
+              <th>Signal</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+
+          <tbody id="marketTable">
+
+            <tr>
+              <td colspan="6">
+                <div class="loading">
+                  Loading live market data...
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- STRENGTH -->
+
+    <section class="panel">
+
+      <div class="panel-head">
+
+        <div>
+          <div class="panel-title">
+            CURRENCY STRENGTH
+          </div>
+
+          <div class="panel-sub">
+            Relative strength model
+          </div>
+        </div>
+
+      </div>
+
+      <div class="strength-list" id="strengthList">
+        Loading...
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <br>
+
+
+  <!-- TOP SCALPING SIGNALS -->
+
+  <section class="panel">
+
+    <div class="panel-head">
+
+      <div>
+        <div class="panel-title">
+          ⚡ TOP SCALPING SIGNALS
+        </div>
+
+        <div class="panel-sub">
+          Strength-based BUY / SELL ranking
+        </div>
+      </div>
+
+    </div>
+
+    <div class="signal-grid" id="signalGrid">
+      Loading signals...
+    </div>
+
+  </section>
+
+
+  <br>
+
+
+  <!-- GOLD + BTC -->
+
+  <section class="panel">
+
+    <div class="panel-head">
+
+      <div>
+        <div class="panel-title">
+          🥇 GOLD & ₿ BITCOIN
+        </div>
+
+        <div class="panel-sub">
+          Live public-market quotes
+        </div>
+      </div>
+
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+
+        <div class="feature-top">
+          <div class="feature-name">XAU/USD</div>
+          <span class="badge neutral">GOLD</span>
+        </div>
+
+        <div class="feature-price" id="goldPrice">
+          ---
+        </div>
+
+        <div class="feature-change" id="goldChange">
+          Waiting...
+        </div>
+
+        <div class="feature-note">
+          Gold / US Dollar
+        </div>
+
+      </div>
+
+
+      <div class="feature">
+
+        <div class="feature-top">
+          <div class="feature-name">BTC/USD</div>
+          <span class="badge buy">CRYPTO</span>
+        </div>
+
+        <div class="feature-price" id="btcPrice">
+          ---
+        </div>
+
+        <div class="feature-change" id="btcChange">
+          Waiting...
+        </div>
+
+        <div class="feature-note">
+          Bitcoin / US Dollar • Binance public feed
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <div class="footer">
+
+    RK Himura Live Dashboard V1.0 • Free-data edition •
+    For analysis only, not financial advice.
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   RK HIMURA LIVE DASHBOARD V1.0
+   ========================================================= */
+
+
+/* -----------------------------
+   CONFIG
+----------------------------- */
+
+const REFRESH_MS = 30000;
+
+const currencies = [
+  "USD","EUR","GBP","JPY",
+  "CHF","CAD","AUD","NZD"
+];
+
+const pairs = [
+
+  ["EURUSD","EUR","USD","FOREX"],
+  ["GBPUSD","GBP","USD","FOREX"],
+  ["USDJPY","USD","JPY","FOREX"],
+  ["USDCHF","USD","CHF","FOREX"],
+  ["USDCAD","USD","CAD","FOREX"],
+  ["AUDUSD","AUD","USD","FOREX"],
+  ["NZDUSD","NZD","USD","FOREX"],
+
+  ["EURGBP","EUR","GBP","FOREX"],
+  ["EURJPY","EUR","JPY","FOREX"],
+  ["EURCHF","EUR","CHF","FOREX"],
+  ["EURCAD","EUR","CAD","FOREX"],
+  ["EURAUD","EUR","AUD","FOREX"],
+  ["EURNZD","EUR","NZD","FOREX"],
+
+  ["GBPJPY","GBP","JPY","FOREX"],
+  ["GBPCHF","GBP","CHF","FOREX"],
+  ["GBPCAD","GBP","CAD","FOREX"],
+  ["GBPAUD","GBP","AUD","FOREX"],
+  ["GBPNZD","GBP","NZD","FOREX"],
+
+  ["AUDJPY","AUD","JPY","FOREX"],
+  ["AUDCHF","AUD","CHF","FOREX"],
+  ["AUDCAD","AUD","CAD","FOREX"],
+  ["AUDNZD","AUD","NZD","FOREX"],
+
+  ["CADJPY","CAD","JPY","FOREX"],
+  ["CADCHF","CAD","CHF","FOREX"],
+
+  ["NZDJPY","NZD","JPY","FOREX"],
+  ["NZDCHF","NZD","CHF","FOREX"],
+
+  ["CHFJPY","CHF","JPY","FOREX"],
+
+  ["XAUUSD","XAU","USD","GOLD"],
+  ["BTCUSD","BTC","USD","CRYPTO"]
+
+];
+
+
+/* -----------------------------
+   DATA
+----------------------------- */
+
+let rates = {};
+let previousRates = {};
+
+let goldPrice = null;
+let previousGold = null;
+
+let btcPrice = null;
+let previousBTC = null;
+
+let currentFilter = "ALL";
+
+
+/* -----------------------------
+   HELPERS
+----------------------------- */
+
+function fmt(num, digits=5){
+
+  if(num === null || num === undefined || isNaN(num)){
+    return "---";
+  }
+
+  return Number(num).toLocaleString(
+    undefined,
+    {
+      minimumFractionDigits:digits,
+      maximumFractionDigits:digits
+    }
+  );
+}
+
+
+function pct(current, previous){
+
+  if(!current || !previous){
+    return 0;
+  }
+
+  return ((current - previous) / previous) * 100;
+
+}
+
+
+function pairPrice(base, quote){
+
+  if(base === quote) return 1;
+
+  /*
+    USD is the base reference.
+  */
+
+  if(base === "USD"){
+    if(rates[quote]){
+      return 1 / rates[quote];
+    }
+  }
+
+  if(quote === "USD"){
+    if(rates[base]){
+      return rates[base];
+    }
+  }
+
+  if(rates[base] && rates[quote]){
+    return rates[base] / rates[quote];
+  }
+
+  return null;
+
+}
+
+
+/* -----------------------------
+   FETCH FX
+----------------------------- */
+
+async function loadFX(){
+
+  try{
+
+    const url =
+      "https://open.er-api.com/v6/latest/USD";
+
+    const response = await fetch(url, {
+      cache:"no-store"
+    });
+
+    if(!response.ok){
+      throw new Error("FX request failed");
+    }
+
+    const data = await response.json();
+
+    if(data && data.rates){
+
+      previousRates = {...rates};
+      rates = data.rates;
+
+      return true;
+    }
+
+  }catch(error){
+
+    console.log("FX error:",error);
+
+  }
+
+  return false;
+}
+
+
+/* -----------------------------
+   FETCH GOLD
+----------------------------- */
+
+async function loadGold(){
+
+  try{
+
+    const response = await fetch(
+      "https://api.gold-api.com/price/XAU",
+      {cache:"no-store"}
+    );
+
+    if(!response.ok){
+      throw new Error("Gold request failed");
+    }
+
+    const data = await response.json();
+
+    if(data && data.price){
+
+      previousGold = goldPrice;
+      goldPrice = Number(data.price);
+
+      document.getElementById(
+        "goldPrice"
+      ).textContent =
+        "$" + fmt(goldPrice,2);
+
+      const change =
+        pct(goldPrice,previousGold);
+
+      const el =
+        document.getElementById("goldChange");
+
+      el.textContent =
+        (change >= 0 ? "▲ " : "▼ ") +
+        Math.abs(change).toFixed(2) +
+        "%";
+
+      el.className =
+        "feature-change " +
+        (change >= 0 ? "green" : "red");
+
+      return true;
+
+    }
+
+  }catch(error){
+
+    console.log("Gold error:",error);
+
+  }
+
+  return false;
+}
+
+
+/* -----------------------------
+   FETCH BITCOIN
+----------------------------- */
+
+async function loadBTC(){
+
+  try{
+
+    const response = await fetch(
+      "https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT",
+      {cache:"no-store"}
+    );
+
+    if(!response.ok){
+      throw new Error("BTC request failed");
+    }
+
+    const data = await response.json();
+
+    if(data && data.lastPrice){
+
+      previousBTC = btcPrice;
+      btcPrice = Number(data.lastPrice);
+
+      document.getElementById(
+        "btcPrice"
+      ).textContent =
+        "$" + Number(btcPrice)
+        .toLocaleString(
+          undefined,
+          {
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+          }
+        );
+
+      const change =
+        Number(data.priceChangePercent);
+
+      const el =
+        document.getElementById("btcChange");
+
+      el.textContent =
+        (change >= 0 ? "▲ " : "▼ ") +
+        Math.abs(change).toFixed(2) +
+        "%  •  24H";
+
+      el.className =
+        "feature-change " +
+        (change >= 0 ? "green" : "red");
+
+      return true;
+
+    }
+
+  }catch(error){
+
+    console.log("BTC error:",error);
+
+  }
+
+  return false;
+}
+
+
+/* -----------------------------
+   CURRENCY STRENGTH
+----------------------------- */
+
+function calculateStrength(){
+
+  const strength = {};
+
+  currencies.forEach(c => {
+    strength[c] = 50;
+  });
+
+
+  pairs.forEach(p => {
+
+    const [
+      symbol,
+      base,
+      quote,
+      type
+    ] = p;
+
+    if(type !== "FOREX") return;
+
+    const price =
+      pairPrice(base,quote);
+
+    const oldBase =
+      previousRates[base];
+
+    const oldQuote =
+      previousRates[quote];
+
+    if(!price) return;
+
+    /*
+      Approximate relative momentum
+      based on current-vs-previous
+      reference rates.
+    */
+
+    let move = 0;
+
+    if(
+      rates[base] &&
+      previousRates[base]
+    ){
+
+      move +=
+        pct(
+          rates[base],
+          previousRates[base]
+        );
+
+    }
+
+    if(
+      rates[quote] &&
+      previousRates[quote]
+    ){
+
+      move -=
+        pct(
+          rates[quote],
+          previousRates[quote]
+        );
+
+    }
+
+    move = Math.max(
+      -10,
+      Math.min(10,move)
+    );
+
+    strength[base] += move * 2;
+    strength[quote] -= move * 2;
+
+  });
+
+
+  currencies.forEach(c => {
+
+    strength[c] =
+      Math.max(
+        0,
+        Math.min(
+          100,
+          strength[c]
+        )
+      );
+
+  });
+
+  return strength;
+}
+
+
+/* -----------------------------
+   RENDER STRENGTH
+----------------------------- */
+
+function renderStrength(){
+
+  const strength =
+    calculateStrength();
+
+  const sorted =
+    currencies
+      .map(c => ({
+        currency:c,
+        value:strength[c]
+      }))
+      .sort(
+        (a,b) => b.value-a.value
+      );
+
+
+  document.getElementById(
+    "strongest"
+  ).textContent =
+    sorted[0].currency;
+
+
+  document.getElementById(
+    "weakest"
+  ).textContent =
+    sorted[sorted.length-1].currency;
+
+
+  const html =
+    sorted.map(item => {
+
+      const value =
+        item.value;
+
+      const width =
+        Math.max(
+          3,
+          Math.min(100,value)
+        );
+
+      let barClass =
+        "bar";
+
+      if(value >= 60){
+        barClass += " green";
+      }else if(value <= 40){
+        barClass += " red";
+      }else{
+        barClass += " yellow";
+      }
+
+      return `
+
+        <div class="strength-row">
+
+          <div class="currency">
+            ${item.currency}
+          </div>
+
+          <div class="bar-bg">
+            <div
+              class="${barClass}"
+              style="width:${width}%"
+            ></div>
+          </div>
+
+          <div class="strength-number">
+            ${value.toFixed(0)}
+          </div>
+
+        </div>
+
+      `;
+
+    }).join("");
+
+  document.getElementById(
+    "strengthList"
+  ).innerHTML = html;
+
+  return strength;
+}
+
+
+/* -----------------------------
+   SIGNAL ENGINE
+----------------------------- */
+
+function getSignal(base,quote){
+
+  const strength =
+    calculateStrength();
+
+  const baseStrength =
+    strength[base] || 50;
+
+  const quoteStrength =
+    strength[quote] || 50;
+
+  const score =
+    baseStrength -
+    quoteStrength;
+
+  if(score >= 8){
+
+    return {
+      signal:"BUY",
+      trend:"Bullish",
+      score:Math.round(
+        Math.min(
+          99,
+          50 + score * 2
+        )
+      )
+    };
+
+  }
+
+  if(score <= -8){
+
+    return {
+      signal:"SELL",
+      trend:"Bearish",
+      score:Math.round(
+        Math.min(
+          99,
+          50 + Math.abs(score) * 2
+        )
+      )
+    };
+
+  }
+
+  return {
+    signal:"WAIT",
+    trend:"Neutral",
+    score:50
+  };
+
+}
+
+
+/* -----------------------------
+   RENDER MARKET
+----------------------------- */
+
+function renderMarket(){
+
+  const search =
+    document.getElementById(
+      "search"
+    ).value
+    .toUpperCase()
+    .trim();
+
+
+  let rows = [];
+
+  pairs.forEach(p => {
+
+    const [
+      symbol,
+      base,
+      quote,
+      type
+    ] = p;
+
+
+    if(
+      currentFilter !== "ALL" &&
+      type !== currentFilter
+    ){
+      return;
+    }
+
+
+    if(
+      search &&
+      !symbol.includes(search)
+    ){
+      return;
+    }
+
+
+    let price = null;
+    let change = 0;
+
+
+    if(type === "FOREX"){
+
+      price =
+        pairPrice(
+          base,
+          quote
+        );
+
+      const old =
+        previousRates[base] &&
+        previousRates[quote]
+        ? previousRates[base] /
+          previousRates[quote]
+        : null;
+
+      change =
+        pct(price,old);
+
+    }
+
+
+    if(type === "GOLD"){
+
+      price = goldPrice;
+
+      change =
+        pct(
+          goldPrice,
+          previousGold
+        );
+
+    }
+
+
+    if(type === "CRYPTO"){
+
+      price = btcPrice;
+
+      change =
+        pct(
+          btcPrice,
+          previousBTC
+        );
+
+    }
+
+
+    const signal =
+      type === "FOREX"
+      ? getSignal(base,quote)
+      : {
+          signal:
+            change >= 0
+            ? "BUY"
+            : "SELL",
+          trend:
+            change >= 0
+            ? "Bullish"
+            : "Bearish",
+          score:
+            Math.round(
+              50 +
+              Math.min(
+                49,
+                Math.abs(change)*5
+              )
+            )
+        };
+
+
+    rows.push({
+      symbol,
+      type,
+      price,
+      change,
+      signal
+    });
+
+  });
+
+
+  rows.sort(
+    (a,b) =>
+      b.signal.score -
+      a.signal.score
+  );
+
+
+  const html =
+    rows.map(item => {
+
+      let digits = 5;
+
+      if(
+        item.type === "GOLD"
+      ){
+        digits = 2;
+      }
+
+      if(
+        item.type === "CRYPTO"
+      ){
+        digits = 2;
+      }
+
+      const signalClass =
+        item.signal.signal === "BUY"
+        ? "buy"
+        : item.signal.signal === "SELL"
+        ? "sell"
+        : "neutral";
+
+
+      const changeClass =
+        item.change >= 0
+        ? "green"
+        : "red";
+
+
+      return `
+
+        <tr>
+
+          <td>
+            <span class="pair">
+              ${item.symbol}
+            </span>
+            <span class="asset">
+              ${item.type}
+            </span>
+          </td>
+
+          <td class="price">
+            ${fmt(item.price,digits)}
+          </td>
+
+          <td
+            class="change ${changeClass}"
+          >
+            ${item.change >= 0 ? "+" : ""}
+            ${item.change.toFixed(2)}%
+          </td>
+
+          <td>
+            ${item.signal.trend}
+          </td>
+
+          <td>
+            <span
+              class="badge ${signalClass}"
+            >
+              ${item.signal.signal}
+            </span>
+          </td>
+
+          <td>
+            ${item.signal.score}
+          </td>
+
+        </tr>
+
+      `;
+
+    }).join("");
+
+
+  document.getElementById(
+    "marketTable"
+  ).innerHTML =
+    html ||
+    `
+      <tr>
+        <td colspan="6">
+          <div class="loading">
+            No matching pair.
+          </div>
+        </td>
+      </tr>
+    `;
+
+
+  updateTopSignals(rows);
+
+}
+
+
+/* -----------------------------
+   TOP SIGNALS
+----------------------------- */
+
+function updateTopSignals(rows){
+
+  const buys =
+    rows
+      .filter(
+        x => x.signal.signal === "BUY"
+      )
+      .sort(
+        (a,b) =>
+          b.signal.score -
+          a.signal.score
+      );
+
+
+  const sells =
+    rows
+      .filter(
+        x => x.signal.signal === "SELL"
+      )
+      .sort(
+        (a,b) =>
+          b.signal.score -
+          a.signal.score
+      );
+
+
+  document.getElementById(
+    "topBuy"
+  ).textContent =
+    buys[0]
+    ? buys[0].symbol
+    : "---";
+
+
+  document.getElementById(
+    "topSell"
+  ).textContent =
+    sells[0]
+    ? sells[0].symbol
+    : "---";
+
+
+  const top =
+    [
+      ...buys.slice(0,3),
+      ...sells.slice(0,3)
+    ];
+
+
+  document.getElementById(
+    "signalGrid"
+  ).innerHTML =
+    top.map(item => {
+
+      const cls =
+        item.signal.signal === "BUY"
+        ? "green"
+        : "red";
+
+
+      return `
+
+        <div class="signal-box">
+
+          <div class="signal-head">
+
+            <div class="signal-pair">
+              ${item.symbol}
+            </div>
+
+            <div class="signal-score">
+              Score ${item.signal.score}
+            </div>
+
+          </div>
+
+          <div
+            class="signal-direction ${cls}"
+          >
+            ${item.signal.signal}
+          </div>
+
+          <div class="signal-details">
+
+            Trend:
+            ${item.signal.trend}
+            <br>
+
+            Price:
+            ${fmt(
+              item.price,
+              item.type === "CRYPTO"
+              ? 2
+              : item.type === "GOLD"
+              ? 2
+              : 5
+            )}
+
+            <br>
+
+            Change:
+            ${item.change >= 0 ? "+" : ""}
+            ${item.change.toFixed(2)}%
+
+          </div>
+
+        </div>
+
+      `;
+
+    }).join("");
+
+}
+
+
+/* -----------------------------
+   REFRESH
+----------------------------- */
+
+async function refreshAll(){
+
+  document.getElementById(
+    "statusText"
+  ).textContent =
+    "UPDATING...";
+
+
+  const results =
+    await Promise.all([
+      loadFX(),
+      loadGold(),
+      loadBTC()
+    ]);
+
+
+  renderStrength();
+  renderMarket();
+
+
+  const successful =
+    results.filter(Boolean).length;
+
+
+  document.getElementById(
+    "statusText"
+  ).textContent =
+    successful >= 2
+    ? "LIVE DATA"
+    : "PARTIAL DATA";
+
+
+  document.getElementById(
+    "lastUpdate"
+  ).textContent =
+    "Updated " +
+    new Date().toLocaleTimeString();
+
+
+  document.getElementById(
+    "statusDot"
+  ).style.background =
+    successful >= 2
+    ? "var(--green)"
+    : "var(--yellow)";
+
+}
+
+
+/* -----------------------------
+   FILTERS
+----------------------------- */
+
+document
+  .querySelectorAll(".filter-btn")
+  .forEach(btn => {
+
+    btn.addEventListener(
+      "click",
+      () => {
+
+        document
+          .querySelectorAll(
+            ".filter-btn"
+          )
+          .forEach(
+            b => b.classList.remove(
+              "active"
+            )
+          );
+
+        btn.classList.add("active");
+
+        currentFilter =
+          btn.dataset.filter;
+
+        renderMarket();
+
+      }
+    );
+
+  });
+
+
+/* -----------------------------
+   SEARCH
+----------------------------- */
+
+document
+  .getElementById("search")
+  .addEventListener(
+    "input",
+    renderMarket
+  );
+
+
+/* -----------------------------
+   START
+----------------------------- */
+
+refreshAll();
+
+setInterval(
+  refreshAll,
+  REFRESH_MS
+);
+
+</script>
+
+</body>
+</html>
